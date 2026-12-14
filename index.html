@@ -9,12 +9,12 @@
   * { box-sizing:border-box; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin:0; color:var(--donker);
          background:linear-gradient(180deg,#eff6ff 0%,#f8fafc 320px); min-height:100vh; }
-  .wrap { max-width:720px; margin:0 auto; padding:24px 16px 60px; }
-  header { text-align:center; padding:28px 0 10px; }
+  .wrap { max-width:720px; margin:0 auto; padding:14px 14px 50px; }
+  header { text-align:center; padding:12px 0 6px; }
   header h1 { font-size:1.7rem; margin:0 0 4px; background:linear-gradient(90deg,#1d4ed8,#0ea5e9);
               -webkit-background-clip:text; background-clip:text; color:transparent; }
   header p { margin:0; color:#475569; font-size:.95rem; }
-  .kaart { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:22px; margin-top:18px;
+  .kaart { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-top:14px;
            box-shadow:0 4px 14px rgba(15,23,42,.07); }
   h2 { font-size:1.15rem; margin:0 0 12px; }
   .groep { display:grid; gap:10px; }
@@ -52,6 +52,11 @@
   .tabel th { color:#64748b; font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; }
   .disclaimer { margin-top:18px; font-size:.8rem; color:#64748b; text-align:center; }
   .tabbar { display:flex; gap:8px; margin-top:16px; }
+  .groep2 { grid-template-columns:1fr 1fr; }
+  button.keuze.compact { padding:10px 12px; font-size:.95rem; gap:8px; min-height:52px; }
+  ::-webkit-scrollbar { width:10px; } ::-webkit-scrollbar-track { background:#e2e8f0; border-radius:6px; } ::-webkit-scrollbar-thumb { background:#94a3b8; border-radius:6px; } ::-webkit-scrollbar-thumb:hover { background:#64748b; }
+  html { scrollbar-gutter:stable; }
+  .scrollhint { text-align:center; color:#94a3b8; font-size:.85rem; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -165,7 +170,7 @@ const VRAGEN = [
 {r:"kascommissie",n:"basis",q:"Welke vraag hoort bij de controle van de bijdragen?",o:["Klopt het totaal van geïnde bijdragen met de vastgestelde begroting","Zijn alle leden aardig","Is de lift schoon"],a:0,u:"Je controleert of het geïnde bedrag overeenkomt met de vastgestelde begroting en of achterstanden juist zijn gerapporteerd."},
 {r:"kascommissie",n:"basis",q:"Wat is de relatie tussen kascommissie en beheerder?",o:["De commissie geeft de beheerder opdrachten","De commissie controleert ook het werk van de beheerder","De beheerder controleert de commissie"],a:1,u:"In de praktijk voert de beheerder de administratie uit; de kascommissie toetst die administratie en de verantwoording daarover."},
 {r:"kascommissie",n:"basis",q:"Hoe vaak komt de kascommissie doorgaans bij elkaar?",o:["Dagelijks","Een paar keer per boekjaar, rond de controleperiode","Eén keer per vijf jaar"],a:1,u:"Meestal is er een intensieve periode rond jaarrekening en rapport. Tussentijds overleg is nuttig bij grote projecten of knelpunten."},
-{r:"kascommissie",n:"basis",q:"Wat betekent waardering van de kascommissie bij bestuursbesluiten over geld?",o:["De commissie beslist mee","Bestuur en vergadering beslissen; de commissie kan adviseren over de financiële gevolgen","De commissie houdt het geld vast"],a:1,u:"De kascommissie heeft geen besluitbevoegdheid. Een advies over betaalbaarheid of verantwoord spenden is wel logisch."},
+{r:"kascommissie",n:"basis",q:"Wat is de rol van de kascommissie bij besluiten over geld?",o:["De commissie beslist mee","Bestuur en vergadering beslissen; de commissie kan adviseren over de financiële gevolgen","De commissie houdt het geld vast"],a:1,u:"De kascommissie heeft geen besluitbevoegdheid. Een advies over betaalbaarheid of verantwoord spenden is wel logisch."},
 {r:"kascommissie",n:"basis",q:"Wat is een vaste last van een VvE?",o:["Een eenmalige verbouwing","Een terugkerende kostenpost zoals verzekering of schoonmaakcontract","Het kerstdiner"],a:1,u:"Vaste lasten keren elk jaar terug. Ze vormen de basis van de begroting en van het maandelijks voorschot."},
 {r:"kascommissie",n:"basis",q:"Waarom vraagt een kascommissie een ledenlijst met betaalgegevens op?",o:["Om te controleren of alle leden juist zijn aangeslagen","Om reclame te sturen","Om te kijken wie er woont"],a:0,u:"De aanslag per lid moet aansluiten op de vastgestelde verdeling (aandelen of verdeelsleutel). Zonder ledenlijst is dat niet te controleren."},
 {r:"kascommissie",n:"basis",q:"Wat betekent een juiste balans tussen kritisch en constructief?",o:["Alles afkeuren","Bevindingen helder benoemen én meedenken over verbetering van het financiële beheer","Alles goedkeuren"],a:1,u:"Een goed rapport benoemt problemen eerlijk en geeft tegelijk concrete aanbevelingen. Dat verhoogt de waarde voor de vergadering."},
@@ -199,7 +204,7 @@ const VRAGEN = [
 {r:"kascommissie",n:"gevorderd",q:"Hoe controleer je of het reservefonds conform de regels wordt besteed?",o:["Saldo checken is genoeg","Vergelijk bestedingen met de vastgestelde doelen en besluiten, zoals het onderhoudsplan","Vraag het de bank"],a:1,u:"Reservefonds-middelen zijn bedoeld voor (groot) onderhoud en vergelijkbare doelen. Ongebruikelijke bestedingen zijn een rapportagepunt."},
 {r:"kascommissie",n:"gevorderd",q:"Wat is de meerwaarde van een meerjarig beeld (trendanalyse)?",o:["Geen","Drie jaar cijfers naast elkaar zicht maakt stijgingen en structuren zichtbaar","Het ziet er mooi uit"],a:1,u:"Eén jaar zegt weinig: een trend van meerdere jaren toont of onderhoud, beheerkosten en achterstanden zich ontwikkelend gedragen."},
 {r:"kascommissie",n:"gevorderd",q:"Waarom is inning via automatische incasso gunstig?",o:["Omdat het modern oogt","Het spreidt de inkomsten gelijkmatig en vermindert achterstanden","Omdat de wet incasso voorschrijft"],a:1,u:"Gelijkmatige inkomsten verbeteren de liquiditeit en maken de betaalbaarheid voor leden voorspelbaar."},
-{r:"kascommissie",n:"gevorderd",q:"Wat is een decharge-besluit en waarom adviseer je erover?",o:["Een besluit over het vertrek van de bestuurder","De vergadering kan na jouw rapport het bestuur decharge verlenen voor het afgelopen jaar","Een salarisbesluit"],a:1,u:"Decharge beschermt het bestuur voor aansprakelijkheid over het afgelopen jaar, mits de vergadering dat met kennis van jouw rapport doet."},
+{r:"kascommissie",n:"gevorderd",q:"Wat is een decharge-besluit en waarom adviseer je erover?",o:["Een besluit over het vertrek van de bestuurder","De vergadering kan na jouw rapport het bestuur decharge verlenen voor het afgelopen jaar","Een salarisbesluit"],a:1,u:"Decharge (kwijting) ontheft het bestuur van aansprakelijkheid voor het afgelopen boekjaar, mits de vergadering dat doet met kennis van jouw rapport."},
 {r:"kascommissie",n:"gevorderd",q:"Hoe rapporteer je over kosten van groot onderhoud dat dit jaar liep?",o:["Als one-time item zonder context","Met totale kosten, de besteding uit het reservefonds en de resterende verplichtingen","Niet, dat is techniek"],a:1,u:"De vergadering wil weten wat het project kostte, welk deel uit het reservefonds kwam en wat er nog open staat."},
 {r:"kascommissie",n:"gevorderd",q:"Wat is de relatie tussen het MJOP en de jaarlijkse bijdrage?",o:["Geen","Het MJOP bepaalt mede hoe hoog het reservefonds-storting en dus de bijdrage moet zijn","De bijdrage bepaalt het MJOP"],a:1,u:"Het onderhoudsplan is de rekenkundige basis voor het vullen van het reservefonds; zonder dat plan is elke storting een gok."},
 {r:"kascommissie",n:"gevorderd",q:"Hoe beoordeel je een voorstel tot uitbreiding van contracten met langere looptijd?",o:["Korter is altijd beter","Let op kosten, looptijd, opzegtermijnen en of de vergadering voldoende flexibiliteit behoudt","Langer is altijd beter"],a:1,u:"Langetermijncontracten kunnen voordelig zijn, maar binden de VvE. Als commissie geef je de financiële gevolgen objectief weer aan de vergadering."},
@@ -209,11 +214,11 @@ const VRAGEN = [
 {r:"kascommissie",n:"gevorderd",q:"Wat is een bewaarplicht voor administratie?",o:["Geen enkele","Administratie, bewijsstukken en besluiten worden jaren bewaard als bewijs en onderbouwing","Alles mag na één jaar weg"],a:1,u:"Bewaren van besluiten, bankafschriften en facturen is nodig voor latere controle, geschillen en vervolgoptredens. Bewaar dus ordelijk."},
 {r:"kascommissie",n:"gevorderd",q:"Hoe formuleer je een goed advies over vaststelling van de jaarrekening?",o:["Vind het maar mooi","Concreet: vaststellen zoals aangeboden, of met genoemde correcties, met de bijbehorende argumentatie","Zonder inhoud goedkeuren"],a:1,u:"De vergadering wil een helder oordeel: goedkeuring, goedkeuring na correctie of afkeuring, met korte onderbouwing van de belangrijkste bevindingen."},
 {r:"kascommissie",n:"gevorderd",q:"Wat is de juiste houding bij een vermoeden van wanbeheer?",o:["Rondbazuinen","Zorgvuldig documenteren, feitelijke analyse maken en de vergadering informeren over wat nodig is aan nader onderzoek","Wegkijken"],a:1,u:"Verdenking is nog geen bewijs: leg feiten vast, geef het bestuur de kans te reageren en adviseer de vergadering over vervolgstappen, eventueel extern onderzoek."},
-{r:"kascommissie",n:"expert",q:"Wat zegt het begrip volledige rechtsbevoegdheid voor de financiële verantwoording?",o:["Niets","De VvE kan zelf als rechtspersoon bankrekeningen voeren en contracteren; daarmee bestuurders ook expliciet verantwoording schuldig","Ze valt buiten de wet"],a:1,u:"Als zelfstandige rechtspersoon voert de VvE eigen rekeningen en verplichtingen. Het bestuur legt daarover verantwoording af aan de vergadering."},
+{r:"kascommissie",n:"expert",q:"Wat zegt het begrip volledige rechtsbevoegdheid voor de financiële verantwoording?",o:["Niets","De VvE kan zelf als rechtspersoon bankrekeningen voeren en contracteren; daarmee bestuurders ook expliciet verantwoording schuldig","Ze valt buiten de wet"],a:1,u:"Als zelfstandig rechtspersoon voert de VvE eigen rekeningen en verplichtingen; het bestuur is de vergadering daarover verantwoording schuldig."},
 {r:"kascommissie",n:"expert",q:"Wat is de reikwijdte van de controleplicht van de kascommissie volgens de gangbare opvatting?",o:["Alleen tellen","Toetsing van de jaarrekening en het gevoerde beheer, gebaseerd op de beschikbare stukken","Het bestuur volledig herzien als accountant"],a:1,u:"De kascommissie is geen accountant: zij beoordeelt op basis van monsters, afschriften en vergelijkingen en rapporteert daarover. Zij staat niet zelf in voor juistheid van alles."},
 {r:"kascommissie",n:"expert",q:"Wanneer is aansprakelijkheid van een bestuurder aan de orde bij de controle?",o:["Nooit","Bij aantoonbaar onzorgvuldig beheer, zoals betalingen buiten machtigingen of negeren van besluiten","Bij elk verlies"],a:1,u:"Bestuurders zijn aansprakelijk bij een persoonlijk verwijtbaar tekortschieten. Je rapporteert feiten die zo'n verwijtbaarheid zouden kunnen dragen, zonder zelf rechter te spelen."},
 {r:"kascommissie",n:"expert",q:"Wat is de verhouding tussen het kascommissierapport en het besluit tot vaststelling?",o:["Het rapport beslist","De vergadering beslist; het rapport is de informatiebasis en het advies","De beheerder beslist"],a:1,u:"Het rapport informeert en adviseert, de vergadering neemt het besluit over vaststelling en decharge. Die scheiding is wezenlijk."},
-{r:"kascommissie",n:"expert",q:"Wat betekent het verschil tussen controleren en herauditeren?",o:["Niks","Controleren: toetsen op redelijkheid en kloppendheid; herauditeren: volledige accountantscontrole, een zwaardere opdracht","Herauditeren is goedkoper"],a:1,u:"De kascommissie controleert; een accountant auditeert met voldoende bewijsvoering en rapporteert met een zekerheidsopvatting. Twijfelgeval? Adviseer extern. Adviseer extern."},
+{r:"kascommissie",n:"expert",q:"Wat is het verschil tussen de controle van de kascommissie en een accountantscontrole?",o:["Niks","De kascommissie toetst op redelijkheid en kloppendheid; een accountant voert een zware controle uit met een professionele zekerheidsopvatting","Een accountantscontrole is goedkoper"],a:1,u:"De kascommissie controleert monsters en mutaties en rapporteert daarover; een accountant onderzoekt volgens wettelijke controlestandaarden. Bij twijfel adviseert de commissie een externe controle."},
 {r:"kascommissie",n:"expert",q:"Hoe beoordeel je de internal control van een VvE met beheerder?",o:["Controleren of beheerder betalingsregels, machtigingen en functiescheiding hanteert","Niet nodig","Alleen het eindejaarsaldo checken"],a:0,u:"Sterke interne beheersing: tweehandige machtiging, mandaatlimieten, maandafsluiten, scheiding tussen bouwen, bewaren en betalen. De commissie beoordeelt of die er zijn."},
 {r:"kascommissie",n:"expert",q:"Wat is het belang van het specificeren van achterstanden naar ouderdom?",o:["Geen","Oudere achterstanden geven meer risico op niet-inning; dat vraagt om andere voorzieningen","Het oogt netter"],a:1,u:"Een achterstand ouder dan een jaar heeft een ander inningsrisico dan een verse. Specificatie stelt de vergadering in staat een voorraadreservering of juridische stap te overwegen."},
 {r:"kascommissie",n:"expert",q:"Waarom kan het reservefonds niet onbeperkt voor exploitatietekorten worden gebruikt?",o:["Omdat het fonds een eigen doel heeft","Omdat de bank dat verbiedt","Omdat het fonds te klein is"],a:0,u:"Het fonds is bestemd voor groot onderhoud en vergelijkbare doelen. Structurele exploitatietekorten vragen om bijdrage-aanpassing, niet om leeghalen van het fonds."},
@@ -594,22 +599,27 @@ function render() {
 
 function renderStart() {
   const opgeslagenNaam = opslagGet(LA+"naam") || "";
-  let html = '<div class="kaart"><h2>1. Kies je rol</h2><div class="groep">';
+  let html = '<div class="kaart" style="padding:16px;">'+
+    '<p style="margin:0 0 10px;font-size:.95rem;color:#334155;background:#eff6ff;border-radius:10px;padding:8px 12px;">'+
+    '👉 Selecteer hieronder je rol en je niveau, en klik op Start.</p>';
+  html += '<h2 style="font-size:.95rem;color:#64748b;margin:0 0 8px;">Rol</h2><div class="groep groep2">';
   for (const r of ROLLEN) {
-    html += '<button class="keuze '+(staat.rol===r.id?"geselecteerd":"")+'" data-act="rol" data-id="'+r.id+'">'+
-      '<span>'+r.icoon+'</span><span><strong>'+r.naam+'</strong><br><small>'+r.omschrijving+'</small></span></button>';
+    html += '<button class="keuze compact '+(staat.rol===r.id?"geselecteerd":"")+'" data-act="rol" data-id="'+r.id+'">'+
+      '<span>'+r.icoon+'</span><span><strong>'+r.naam+'</strong></span></button>';
   }
-  html += '</div></div><div class="kaart"><h2>2. Kies je niveau</h2><div class="groep">';
+  html += '</div>';
+  html += '<h2 style="font-size:.95rem;color:#64748b;margin:10px 0 8px;">Niveau</h2><div class="groep groep2">';
   for (const n of NIVEAUS) {
     const best = staat.rol ? laadScore(staat.rol, n.id) : null;
-    html += '<button class="keuze '+(staat.niveau===n.id?"geselecteerd":"")+'" data-act="niveau" data-id="'+n.id+'">'+
-      '<span class="badge">'+n.naam+'</span><span>'+(best ? "Beste score: "+Math.round(best.score/best.totaal*100)+"%" : "Nog niet gespeeld")+'</span></button>';
+    html += '<button class="keuze compact '+(staat.niveau===n.id?"geselecteerd":"")+'" data-act="niveau" data-id="'+n.id+'">'+
+      '<span class="badge">'+n.naam+'</span><span style="font-size:.85rem;">'+(best ? "Beste: "+Math.round(best.score/best.totaal*100)+"%" : "")+'</span></button>';
   }
   const klaar = staat.rol && staat.niveau;
-  html += '</div><div style="margin-top:14px;"><label for="naamveld" style="font-size:.9rem;color:#64748b;">Je naam (optioneel, voor de uitslagenlijst)</label>'+
-    '<input id="naamveld" type="text" value="'+opgeslagenNaam+'" placeholder="Anoniem" style="width:100%;padding:10px 12px;margin-top:6px;border:2px solid #e2e8f0;border-radius:12px;font-size:1rem;"></div>'+
-    '<button class="primair" data-act="start" '+(klaar?"":"disabled")+'>Start de quiz 🚀</button>'+
-    '<button class="secundair" data-act="uitslagen">📊 Uitslagen &amp; voortgang</button></div>';
+  html += '</div>'+
+    '<div style="margin-top:12px;"><input id="naamveld" type="text" value="'+opgeslagenNaam+'" placeholder="Je naam (optioneel, voor de uitslagenlijst)" style="width:100%;padding:8px 12px;border:2px solid #e2e8f0;border-radius:10px;font-size:.9rem;"></div>'+
+    '<button class="primair" data-act="start" '+(klaar?"":"disabled")+' style="margin-top:10px;padding:12px;">Start de quiz 🚀</button>'+
+    '<button class="secundair" data-act="uitslagen" style="margin-top:8px;padding:8px 14px;font-size:.9rem;">📊 Uitslagen</button></div>'+
+    '<p class="scrollhint">▼</p>';
   app.innerHTML = html;
 }
 
@@ -620,7 +630,12 @@ function startKwis(){
   if (naamveld) opslagSet(LA+"naam", naamveld.value.trim());
   const pool = VRAGEN.filter(v => v.r===staat.rol && v.n===staat.niveau);
   for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i];pool[i]=pool[j];pool[j]=t; }
-  staat.vragen = pool.slice(0,20);
+  // antwoordopties per vraag door elkaar, zodat het juiste antwoord niet vast op plek 2 staat
+  staat.vragen = pool.slice(0,20).map(v=>{
+    const arr = v.o.map((tekst,i)=>({tekst, goed:i===v.a}));
+    for (let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=arr[i];arr[i]=arr[j];arr[j]=t; }
+    return { q:v.q, o:arr.map(x=>x.tekst), a:arr.findIndex(x=>x.goed), u:v.u };
+  });
   if (staat.vragen.length===0){ staat.scherm="start"; render(); return; }
   staat.index=0; staat.score=0; staat.scherm="kwis"; render();
 }
